@@ -1,7 +1,7 @@
 from pages.registration_page import RegistrationPage
 
-VALID_EMAIL = "manuel1121@gmail.com"
-VALID_PASSWORD = "Manuel12345$"
+VALID_EMAIL = "chack@gmail.com"
+VALID_PASSWORD = "Chack1234!"
 INVALID_EMAIL = "manuelgmail.com"
 INVALID_PASSWORD = "Manuel12345"
 
@@ -44,5 +44,6 @@ def test_registration_existed_user(driver):
 
     assert registration_page.get_alert_text() == "User already exist"
     registration_page.accept_alert()
+
 
 

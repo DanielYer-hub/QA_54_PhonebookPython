@@ -8,7 +8,7 @@ def test_registration_success(driver):
 
     random_suffix = uuid.uuid4().hex[:8]
     user = User(
-        f"daniel_test{random_suffix}@gmail.com",
+        f"kristina_test{random_suffix}@gmail.com",
         "Aa1234567!"
     )
     registration_page.open_registration_page()
@@ -23,7 +23,7 @@ def test_registration_with_wrong_email(driver):
     registration_page = RegistrationPage(driver)
 
     user = User(
-        "danielyegmail.com",
+        "kristitomashgmail.com",
         "Aa1234567!"
     )
     registration_page.open_registration_page()
@@ -40,7 +40,7 @@ def test_registration_with_wrong_password(driver):
     registration_page = RegistrationPage(driver)
 
     user = User(
-        "danielye@gmail.com",
+        "kristitomash@gmail.com",
         "Aa1234567"
     )
     registration_page.open_registration_page()
@@ -56,7 +56,7 @@ def test_registration_with_already_existed(driver):
     registration_page = RegistrationPage(driver)
 
     user = User(
-        "danielye@gmail.com",
+        "kristitomash@gmail.com",
         "Aa1234567!"
     )
     registration_page.open_registration_page()
@@ -66,3 +66,4 @@ def test_registration_with_already_existed(driver):
 
     assert registration_page.get_alert_text() == "User already exist"
     registration_page.accept_alert()
+
