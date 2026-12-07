@@ -13,7 +13,7 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-         python-version: "3.12.16"
+         python-version: "9.2"
       - run: pip install -r requirements.txt
 
       - run: pytest tests/test_login.py --browser chrome --headless
