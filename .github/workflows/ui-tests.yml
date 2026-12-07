@@ -18,6 +18,17 @@ jobs:
 
       - run: pytest tests/test_login.py --browser chrome --headless --alluredir=allure-results
 
+      - name: Upload diagnostic (Chrome)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-diagnostics
+          path: |
+            logs/
+            screenshots/
+            allure-results/
+          if-no-files-found: ignore
+
   test-firefox:
     runs-on: ubuntu-latest
 
