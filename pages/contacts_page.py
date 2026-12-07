@@ -1,8 +1,12 @@
 import time
+
+import logging
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from pages.base_page import BasePage
+
+logger = logging.getLogger(__name__)
 
 class ContactsPage(BasePage):
     CONTACTS_LINK = (By.CSS_SELECTOR, "[href='/contacts']")
@@ -17,7 +21,6 @@ class ContactsPage(BasePage):
     EDIT_SAVE_BUTTON = (By.XPATH, "//button[text()='Save']")
     DETAILS_CARD = (By.CLASS_NAME, 'contact-item-detailed_card__50dTS')
     BUTTON_REMOVE = (By.XPATH, "//button[.='Remove']")
-    # DESCRIPTION_TEXT = (By.CSS_SELECTOR,".contact-item-detailed_card__50dTS h3")
 
     def open_contacts_list(self):
         self.click(self.CONTACTS_LINK)
@@ -33,37 +36,23 @@ class ContactsPage(BasePage):
         return element.is_displayed()
 
     def open_contact_details_card(self, phone):
+        logger.info(f"Opening contact details card: {phone}")
+
         self.click(self.get_card_locator(phone))
-
-    def get_contact_details_text(self):
-        return self.find(self.DETAILS_CARD).text
-
-    def get_contact_description(self):
-        return self.find(self.EDIT_DESCRIPTION_INPUT).text
-
-    def wait_for_contact_description(self, expected_description):
-        expected_text = f"Description: {expected_description}"
-
-        WebDriverWait(self.driver, 15).until(
-            EC.text_to_be_present_in_element(
-                self.EDIT_DESCRIPTION_INPUT,
-                expected_text
-            )
-        )
-
-        return self.get_contact_description()
 
     @staticmethod
     def get_card_locator(phone):
         return By.XPATH, f"//h3[contains(text(), '{phone}')]"
 
     def open_edit_mode(self):
+        logger.info(f"Opening edit mode")
         self.click(self.BUTTON_EDIT)
 
     def set_edit_mode(self,locator,value):
         self.fill(locator,value)
 
     def submit_edit(self):
+        logger.info(f"Submitting edit mode")
         self.click(self.EDIT_SAVE_BUTTON)
         time.sleep(1)
 
@@ -80,6 +69,8 @@ class ContactsPage(BasePage):
         return card.text.split()[3]
 
     def remove_current_contact(self):
+        logger.info(f"Removing current contact")
+        self.click(self.BUTTON_REMOVE)
         self.click(self.BUTTON_REMOVE)
         time.sleep(1)
 
@@ -89,9 +80,14 @@ class ContactsPage(BasePage):
         first_card.click()
 
     def remove_all_contacts(self):
+        logger.info(f"Removing all contacts")
         while self.get_contact_cards_number()>0:
             self.open_first_contact()
             self.remove_current_contact()
+
+
+
+
 
 
 
